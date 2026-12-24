@@ -68,3 +68,48 @@ There is one more advanced communication methodology.
 $$\textbf{AllToAll}_{X, J} A[I_X, J] \rightarrow A[I, J_X]$$
 
 ![](https://jax-ml.github.io/scaling-book/assets/img/all-to-all.gif)
+
+
+**Question 7**이 좀 재미있다. 
+
+![[Pasted image 20261224173851.png]]
+
+일단 $F, D$ 자체가 1GiB이기 때문에 Completely sharded해야지 300MB 메모리 안에 담을 수 있다. 처음에는 다음 알고리즘을 생각했다.
+
+```
+			  In[B, Dx]    Win[Dx,Fy]    Wout[Fy, Dx]
+  1) mul          \           /                |
+			        [B, Fy]{Ux}                |
+  2) AllReducex         |                      |
+                      [B, Fy]                  |
+  3) mul                    \                  /
+                                 [B, Dx]{Uy}
+  4) AllReducey                       |
+                                 Out[B, Dx]
+```
+
+이 알고리즘의 경우 각 stage에서 
+
+| Multiply by $W_{\text{in}}$  | $\frac{BDF}{XY}$ | $\frac{2BDF}{XY \cdot 1.97 \times 10^{14}}$ | ≈ 87 μs |
+| ---------------------------- | ---------------- | ------------------------------------------- | ------- |
+| AllReduce$_X$                | $\frac{BF}{Y}$   | $\frac{4BF}{Y \cdot 9 \times 10^{10}}$      | ≈ 93 μs |
+| Multiply by $W_{\text{out}}$ | $\frac{BDF}{XY}$ | $\frac{2BDF}{XY \cdot 1.97 \times 10^{14}}$ | ≈ 87 μs |
+| AllReduce$_Y$                | $\frac{BD}{X}$   | $\frac{4BD}{X \cdot 9 \times 10^{10}}$      | ≈ 23 μs |
+정도의 시간이 걸린다. 하지만 문제 조건을 보면 $F>>D$ 이다. 즉 sharding을 F에 몰아서 
+```
+			  In[B, D]    Win[D,Fxy]    Wout[Fxy, D]
+  1) mul          \           /              |
+			         [B, Fxy]                |
+  2) mul                    \                /
+                                 [B, D]{Uxy}
+  3) AllReducexy                       |
+                                 Out[B, Dx]
+```
+로 할 경우 step 2에서 costly한 $(B, F)$ matrix를 communicate할 필요가 없기 때문에 efficient하다.
+
+| Multiply by $W_{\text{in}}$  | $\frac{BDF}{XY}$ | $\frac{2BDF}{XY \cdot 1.97 \times 10^{14}}$ | ≈ 87 μs |
+| ---------------------------- | ---------------- | ------------------------------------------- | ------- |
+| Communication                | none             | 0                                           | 0 μs    |
+| Multiply by $W_{\text{out}}$ | $\frac{BDF}{XY}$ | $\frac{2BDF}{XY \cdot 1.97 \times 10^{14}}$ | ≈ 87 μs |
+| AllReduce$_{XY}$             | $BD$             | $\frac{4BD}{9 \times 10^{10}}$              | ≈ 47 μs |
+**tldr**: Sharding the axis with significantly higher dimension is efficient.

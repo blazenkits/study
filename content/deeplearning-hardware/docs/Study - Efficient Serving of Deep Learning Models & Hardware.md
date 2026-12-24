@@ -1,10 +1,13 @@
-2026 Winter break : 26. 12. 23 ~
+2026 Winter break
 
 Goals:
+- Learn TPU & GPU Architectures
+- Learn Continuous Batching
+- Learn where weights are stored (How to utilize caches efficiently)
 - Learn LLM Inference Software 
 - Learn LLM Inference Hardware design
-- Learn GPU Architectures
 - Learn CUDA
+- Learn quantization methods
 
 Materials:
 - https://jax-ml.github.io/scaling-book/
