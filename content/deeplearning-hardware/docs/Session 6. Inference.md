@@ -25,8 +25,7 @@ Core considerations of the Transformers architecture include:
 - Other things, like layernorm, activation, RoPE... usually negligable
 
 ### 1. Linear Operations
-$$T_\text{math} = \frac{\text{Computation FLOPs}}{\text{Accelerator FLOPs/s}} = \frac{2BDF}{\text{Accelerator FLOPs/s}}
-$$$$T_\text{comms} = \frac{\text{Communication Bytes}}{\text{Bandwidth Bytes/s}} = \frac{2BD + 2FD + 2BF}{\text{Bandwidth Bytes/s}}$$
+$$T_\text{math} = \frac{\text{Computation FLOPs}}{\text{Accelerator FLOPs/s}} = \frac{2BDF}{\text{Accelerator FLOPs/s}}$$$$T_\text{comms} = \frac{\text{Communication Bytes}}{\text{Bandwidth Bytes/s}} = \frac{2BD + 2FD + 2BF}{\text{Bandwidth Bytes/s}}$$
 (see [[Session 1. All About Rooflines]])
 
 Using Arithmetic Intensity, i.e. $B=AI_{accelerator}$ is the critical point. Above this the work is compute bound, else memory-bound.
