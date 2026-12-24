@@ -6,6 +6,6 @@ Hello
 - Mostly in English, may be in Korean
 - Probably unreadable, this is mostly a way to motivate myself
 
-Deep Learning Hardware: [[Outline.canvas]]
+[[Outline.canvas |Deep Learning Hardware]]
 
 Written in Obsidian & served in Quartz 5
