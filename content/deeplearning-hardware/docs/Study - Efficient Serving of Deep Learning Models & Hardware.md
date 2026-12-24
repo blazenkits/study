@@ -2,7 +2,7 @@
 
 Goals:
 - Learn TPU & GPU Architectures
-- Learn Continuous Batching
+- Learn Continuous Batching (ORCA)
 - Learn where weights are stored (How to utilize caches efficiently)
 - Learn LLM Inference Software 
 - Learn LLM Inference Hardware design
@@ -12,3 +12,6 @@ Goals:
 Materials:
 - https://jax-ml.github.io/scaling-book/
 - https://cs336.stanford.edu/lectures/?trace=lecture_01
+
+TODO:
+- Implement FlashAttention in CUDA

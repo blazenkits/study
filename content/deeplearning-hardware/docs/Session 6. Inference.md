@@ -1,5 +1,6 @@
 https://jax-ml.github.io/scaling-book/inference/
 
+Training보다 Inference에 관심이 있기에 Training Chapter는 스킵하겠음..
 ## Overview
 
 - Naively, we just sample logits for $p(\text{next token} | \text{previous tokens})$ increasing token length. For long generations where prefill is negligable this takes $O(n^3)$ because SDPA is $O(n^2)$ and $\sum^n k^2=O(n^3)$.
@@ -47,4 +48,22 @@ $$B_{crit}=AI_\text{Accelerator} \times \beta_{\text{quant}}=\frac{\text{Acclera
 
 - Generation is naturally $B=1$ for a single user. So we must batch multiple users' queries, which is harder.
 
-###
+### Dot-Product Attention
+
+> **TLDR: SDPA is compute-bound at prefill, memory-bound at generation.**
+
+1. Read the Q activations of shape $[B, T, D]$ (In generation T=1)
+2. Read the KV cache, each shape $[B, S, D]$ ($T=S$ for self-attention prefill)
+3. Do QK matmul: $2BSTD$ FLOPs.
+4. DO (QK^T) V matmul:  $2BSTD$ FLOPs.
+5. Write the resulting $[B, T, D]$  matrix back to HBM.
+- Note that using [[Session 6.1. FlashAttention|FlashAttention]] (as noted in the book), each column block writes $O$ once, thus giving
+   $N_\text{column blocks}\cdot BTD$ writes. The book considers an idealized case where $O$ crosses the HBM only once.
+Anyways, thus the AI is
+$$\text{Multiheaded Attention Arithmetic Intensity} = \frac{4BSTD}{4BSD + 4BTD} = \frac{ST}{S+T}$$
+for self-attention.
+- For **prefill**, S=T. Thus $$AI=T/2=\Theta(T)$$
+- This indicates that, SDPA for sufficiently large prefill sequences is compute-bound.
+
+- In **generation**, T=1 and S is the **length of the KV cache** so $S>>T=1$. Then $$AI \approx 1$$
+- This means that generation is **nearly always memory-bound!**

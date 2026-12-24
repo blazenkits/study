@@ -1,13 +1,13 @@
 {
 	"nodes":[
-		{"id":"caeb79a9b233657b","type":"file","file":"deeplearning-hardware/docs/Session 1. All About Rooflines.md","x":-677,"y":534,"width":400,"height":400},
 		{"id":"0d981fb6e485df7d","type":"file","file":"deeplearning-hardware/docs/Study - Efficient Serving of Deep Learning Models & Hardware.md","x":-740,"y":-320,"width":560,"height":620},
 		{"id":"e678eadf48ed1104","type":"file","file":"deeplearning-hardware/docs/Session 1. All About Rooflines.md","x":-140,"y":-320,"width":780,"height":620},
 		{"id":"a0d17ea13b5e37ef","type":"file","file":"deeplearning-hardware/docs/Session 2. GPU Overview.md","x":760,"y":-320,"width":700,"height":620},
 		{"id":"5ef063d99db1662c","type":"file","file":"deeplearning-hardware/docs/Session 3. TPU Overview.md","x":760,"y":360,"width":700,"height":560},
 		{"id":"598f9a6d3db3df9a","type":"file","file":"deeplearning-hardware/docs/Session 4. Sharded Matrices.md","x":1600,"y":-80,"width":740,"height":560},
 		{"id":"8ba415977a1c1fda","type":"file","file":"deeplearning-hardware/docs/Session 5. Transformers.md","x":2400,"y":-80,"width":640,"height":560},
-		{"id":"85fe5b3576445e04","x":3080,"y":-80,"width":580,"height":560,"type":"file","file":"deeplearning-hardware/docs/Session 6. Inference.md"}
+		{"id":"85fe5b3576445e04","type":"file","file":"deeplearning-hardware/docs/Session 6. Inference.md","x":3080,"y":-80,"width":580,"height":560},
+		{"id":"f495721f242eca93","type":"file","file":"deeplearning-hardware/docs/Session 6.1. FlashAttention.md","x":3080,"y":520,"width":580,"height":400}
 	],
 	"edges":[
 		{"id":"92af507b73714fa2","fromNode":"e678eadf48ed1104","fromSide":"right","toNode":"a0d17ea13b5e37ef","toSide":"left"},
@@ -15,6 +15,7 @@
 		{"id":"f4b4be27b2b77252","fromNode":"5ef063d99db1662c","fromSide":"right","toNode":"598f9a6d3db3df9a","toSide":"left"},
 		{"id":"4d9cde5de52437a0","fromNode":"a0d17ea13b5e37ef","fromSide":"right","toNode":"598f9a6d3db3df9a","toSide":"left"},
 		{"id":"2c3e65a529b16ca8","fromNode":"598f9a6d3db3df9a","fromSide":"right","toNode":"8ba415977a1c1fda","toSide":"left"},
-		{"id":"9d495edb3a08080c","fromNode":"8ba415977a1c1fda","fromSide":"right","toNode":"85fe5b3576445e04","toSide":"left"}
+		{"id":"9d495edb3a08080c","fromNode":"8ba415977a1c1fda","fromSide":"right","toNode":"85fe5b3576445e04","toSide":"left"},
+		{"id":"7cb561ed70780504","fromNode":"85fe5b3576445e04","fromSide":"right","toNode":"f495721f242eca93","toSide":"left"}
 	]
 }
