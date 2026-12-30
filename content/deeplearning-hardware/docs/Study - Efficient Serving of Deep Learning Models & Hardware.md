@@ -7,6 +7,7 @@ Goals:
 - Learn LLM Inference Software 
 - Learn LLM Inference Hardware design
 - Learn CUDA
+- Learn Triton
 - Learn quantization methods
 
 Materials:

@@ -7,7 +7,14 @@
 		{"id":"598f9a6d3db3df9a","type":"file","file":"deeplearning-hardware/docs/Session 4. Sharded Matrices.md","x":1600,"y":-80,"width":740,"height":560},
 		{"id":"8ba415977a1c1fda","type":"file","file":"deeplearning-hardware/docs/Session 5. Transformers.md","x":2400,"y":-80,"width":640,"height":560},
 		{"id":"85fe5b3576445e04","type":"file","file":"deeplearning-hardware/docs/Session 6. Inference.md","x":3080,"y":-80,"width":580,"height":560},
-		{"id":"f495721f242eca93","type":"file","file":"deeplearning-hardware/docs/Session 6.1. FlashAttention.md","x":3080,"y":520,"width":580,"height":400}
+		{"id":"f495721f242eca93","type":"file","file":"deeplearning-hardware/docs/Session 6.1. FlashAttention.md","x":3080,"y":520,"width":580,"height":400},
+		{"id":"42c1370474a78d1c","type":"file","file":"deeplearning-hardware/docs/Session 6.2. Tricks on KV Cache.md","x":3080,"y":960,"width":560,"height":560},
+		{"id":"d9fe00bc9f87a8c0","type":"file","file":"deeplearning-hardware/docs/Session 7. Parallelization (Overview).md","x":3720,"y":-80,"width":560,"height":560},
+		{"id":"b4f0773662826035","type":"file","file":"deeplearning-hardware/docs/Session 8. Parallelization - Inference.md","x":3720,"y":520,"width":560,"height":400},
+		{"id":"daca59909f88f8fa","type":"file","file":"deeplearning-hardware/docs/CUDA - Introduction.md","x":1876,"y":-971,"width":400,"height":400},
+		{"id":"f7180f699ad44f19","type":"text","text":"**Learn CUDA**","x":1560,"y":-801,"width":250,"height":60},
+		{"id":"06d4da7daf153bc6","type":"file","file":"deeplearning-hardware/docs/CUDA - Notebook.md","x":2320,"y":-971,"width":400,"height":400},
+		{"id":"5cdd2738105fef44","x":-19,"y":-749,"width":250,"height":60,"type":"text","text":"CS336"}
 	],
 	"edges":[
 		{"id":"92af507b73714fa2","fromNode":"e678eadf48ed1104","fromSide":"right","toNode":"a0d17ea13b5e37ef","toSide":"left"},
@@ -16,6 +23,14 @@
 		{"id":"4d9cde5de52437a0","fromNode":"a0d17ea13b5e37ef","fromSide":"right","toNode":"598f9a6d3db3df9a","toSide":"left"},
 		{"id":"2c3e65a529b16ca8","fromNode":"598f9a6d3db3df9a","fromSide":"right","toNode":"8ba415977a1c1fda","toSide":"left"},
 		{"id":"9d495edb3a08080c","fromNode":"8ba415977a1c1fda","fromSide":"right","toNode":"85fe5b3576445e04","toSide":"left"},
-		{"id":"7cb561ed70780504","fromNode":"85fe5b3576445e04","fromSide":"right","toNode":"f495721f242eca93","toSide":"left"}
+		{"id":"7cb561ed70780504","fromNode":"85fe5b3576445e04","fromSide":"right","toNode":"f495721f242eca93","toSide":"left"},
+		{"id":"ed04f9440f8923c8","fromNode":"85fe5b3576445e04","fromSide":"right","toNode":"42c1370474a78d1c","toSide":"left"},
+		{"id":"d8fc912a633c408b","fromNode":"85fe5b3576445e04","fromSide":"right","toNode":"d9fe00bc9f87a8c0","toSide":"left"},
+		{"id":"b7bf9d0a151cdcf0","fromNode":"d9fe00bc9f87a8c0","fromSide":"right","toNode":"b4f0773662826035","toSide":"left"},
+		{"id":"943abc95e6230f94","fromNode":"a0d17ea13b5e37ef","fromSide":"right","toNode":"f7180f699ad44f19","toSide":"left"},
+		{"id":"4e0d63ac28612fdd","fromNode":"f7180f699ad44f19","fromSide":"right","toNode":"daca59909f88f8fa","toSide":"left"},
+		{"id":"ee8e7951b47e60b1","fromNode":"daca59909f88f8fa","fromSide":"right","toNode":"06d4da7daf153bc6","toSide":"left"},
+		{"id":"6013defe0f905752","fromNode":"0d981fb6e485df7d","fromSide":"right","toNode":"5cdd2738105fef44","toSide":"left"},
+		{"id":"28bf60c99deef07b","fromNode":"0d981fb6e485df7d","fromSide":"right","toNode":"e678eadf48ed1104","toSide":"left"}
 	]
 }

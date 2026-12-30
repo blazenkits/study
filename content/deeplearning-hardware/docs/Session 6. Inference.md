@@ -47,7 +47,7 @@ $$B_{crit}=AI_\text{Accelerator} \times \beta_{\text{quant}}=\frac{\text{Acclera
 
 - Generation is naturally $B=1$ for a single user. So we must batch multiple users' queries, which is harder.
 
-### Dot-Product Attention
+### 2. Dot-Product Attention
 
 > **TLDR: SDPA is compute-bound at prefill, memory-bound at generation.**
 
@@ -66,3 +66,33 @@ for self-attention.
 
 - In **generation**, T=1 and S is the **length of the KV cache** so $S>>T=1$. Then $$AI \approx 1$$
 - This means that generation is **nearly always memory-bound!**
+
+### Overall Estimates
+- For generation, memory bound is a good lower estimate:
+
+$$\begin{equation*} \text{Latency: Theoretical Min Step Time} = \frac{\text{Batch Size} \times \text{KV Cache Size} + \text{Parameter Size}}{\text{Total Memory Bandwidth}} \end{equation*}$$
+
+- Throughput (token/s) is Batch Size divided by that, so 
+$$\begin{equation*} \text{Throughput: Theoretical Max Tokens/s} = \frac{\text{Batch Size} \times \text{Total Memory Bandwidth}}{\text{Batch Size} \times \text{KV Cache Size} + \text{Parameter Size}} \end{equation*}$$
+
+- Latency vs Throughput has a tradeoff.
+
+ Roughly,
+ $$\text{throughput} = \frac{B}{\text{latency}}$$
+ which seems like better latency = better throughput, but since latency depends on batch size, the correct analysis is 
+
+- Latency = $O(B)$
+- Throughput = $O(B) \text{ when KV Cache << Param Size, } O(1)$
+
+![](https://jax-ml.github.io/scaling-book/assets/img/latency-cost.png)
+
+- Accounting for a $C$-chip setup:
+$$\text{latency} = \frac{B \cdot \text{KV} + \text{Params}}{C \cdot w}, \qquad \text{throughput} = \frac{B \cdot C \cdot w}{B \cdot \text{KV} + \text{Params}}$$
+The above graph's y axis is Chip-ms per token, so
+$$y = \frac{C}{\text{throughput}}= \frac{C}{B}~x$$ ideally. 
+
+![[Pasted image 20261225234258.png]]
+
+Using the extremely accurate ~~ms paint~~kde gwenview data annotation tool I conclude that analysis seems to be correct.
+
+
