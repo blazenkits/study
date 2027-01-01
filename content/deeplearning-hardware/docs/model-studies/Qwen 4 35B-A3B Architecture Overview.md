@@ -52,17 +52,14 @@ $$R_i \leftarrow R_i + [g_i]\, v$$
 	1. 일단, 과거 토큰을 4개씩 묶는다. 이를 한 block이라 한다. 이를 Indexer의 projection matrix를 통해  $Q_I^h, K_I \in\mathbb{R}^{seqlen\times128}$를 만든다. ($Q_I^h$는 GQA 식이여서 $h=0,1,2,3$ 총 4개가 있다.)
 
 	2. 각 블록마다 $K_I$를 평균을 내서 그 **블록의 key** $k_b$를 만든다.  $$k_b=\text{avg}(K_{I[4i:4i+3]})$$
-	3. 그 블록의  점수를 다음과 같이 구한다.
-
-$$I_{t,b} = \sum_{h=1}^{4} \text{ReLU}\big(\langle q_t^h, \bar k_b\rangle\big)$$
-		(즉, $I\in\mathbb{R}^{seqlen\times seqlen/4}$. 각 원소 $I_{t,b}$는 Block b가 Token t와 얼마나 관련이 있는지를 계산한다.)
-
+	3. 그 블록의  점수를 다음과 같이 구한다. $$I_{t,b} = \sum_{h=1}^{4} \text{ReLU}\big(\langle q_t^h, \bar k_b\rangle\big)$$
+	   (즉, $I\in\mathbb{R}^{seqlen\times seqlen/4}$. 각 원소 $I_{t,b}$는 Block b가 Token t와 얼마나 관련이 있는지를 계산한다.)
 	4. autoregressive attention처럼 각 token이 이전 블록만을 볼 수 있게 마스킹.
 	5. 각 row별로 top-512 sampling. (즉, 각 token별로 가장 관련있는 512개 블록을 고름.)
 	6. 이 블록 (+ 자기 자신)만을 가지고 main attention 계산. (즉 나머지는 $-\infty$로 마스킹)
-	
-	따라서, 흥미롭게도 main attention의 per-token generation 계산복잡도는 $O(1)$ 이다. 정확히 512 block, 즉 2048 token만을 계산한다. indexer가  $O(n)$ 을 맞는다. 
-	
-	그런데 indexer는 main attention보다 **훨씬 싸다**. block로 4x reduction, head size 자체로 8x reduction이 되기 때문이다. 따라서 projection을 2번 하는 overhead를 main attention을 $O(1)$로 하여 justify한 것이다. 
+		
+		따라서, 흥미롭게도 main attention의 per-token generation 계산복잡도는 $O(1)$ 이다. 정확히 512 block, 즉 2048 token만을 계산한다. indexer가  $O(n)$ 을 맞는다. 
+		
+		그런데 indexer는 main attention보다 **훨씬 싸다**. block로 4x reduction, head size 자체로 8x reduction이 되기 때문이다. 따라서 projection을 2번 하는 overhead를 main attention을 $O(1)$로 하여 justify한 것이다. 
 
 ∎
