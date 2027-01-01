@@ -14,7 +14,10 @@
 		{"id":"daca59909f88f8fa","type":"file","file":"deeplearning-hardware/docs/CUDA - Introduction.md","x":1876,"y":-971,"width":400,"height":400},
 		{"id":"f7180f699ad44f19","type":"text","text":"**Learn CUDA**","x":1560,"y":-801,"width":250,"height":60},
 		{"id":"06d4da7daf153bc6","type":"file","file":"deeplearning-hardware/docs/CUDA - Notebook.md","x":2320,"y":-971,"width":400,"height":400},
-		{"id":"5cdd2738105fef44","x":-19,"y":-749,"width":250,"height":60,"type":"text","text":"CS336"}
+		{"id":"114e33f795fc31e3","x":1588,"y":-1386,"width":250,"height":60,"type":"text","text":"Learn Triton"},
+		{"id":"c8d72084d31fe102","x":1876,"y":-1440,"width":400,"height":400,"type":"file","file":"deeplearning-hardware/docs/Learn Triton.md"},
+		{"id":"02fb7430ab4a1dc5","x":-536,"y":897,"width":250,"height":60,"type":"text","text":"Extra"},
+		{"id":"eff614ba85df3338","x":-140,"y":1100,"width":600,"height":460,"type":"file","file":"deeplearning-hardware/docs/model-studies/Qwen 4 35B-A3B Architecture Overview.md"}
 	],
 	"edges":[
 		{"id":"92af507b73714fa2","fromNode":"e678eadf48ed1104","fromSide":"right","toNode":"a0d17ea13b5e37ef","toSide":"left"},
@@ -30,7 +33,10 @@
 		{"id":"943abc95e6230f94","fromNode":"a0d17ea13b5e37ef","fromSide":"right","toNode":"f7180f699ad44f19","toSide":"left"},
 		{"id":"4e0d63ac28612fdd","fromNode":"f7180f699ad44f19","fromSide":"right","toNode":"daca59909f88f8fa","toSide":"left"},
 		{"id":"ee8e7951b47e60b1","fromNode":"daca59909f88f8fa","fromSide":"right","toNode":"06d4da7daf153bc6","toSide":"left"},
-		{"id":"6013defe0f905752","fromNode":"0d981fb6e485df7d","fromSide":"right","toNode":"5cdd2738105fef44","toSide":"left"},
-		{"id":"28bf60c99deef07b","fromNode":"0d981fb6e485df7d","fromSide":"right","toNode":"e678eadf48ed1104","toSide":"left"}
+		{"id":"28bf60c99deef07b","fromNode":"0d981fb6e485df7d","fromSide":"right","toNode":"e678eadf48ed1104","toSide":"left"},
+		{"id":"782d7697b95ddc9f","fromNode":"a0d17ea13b5e37ef","fromSide":"right","toNode":"114e33f795fc31e3","toSide":"left"},
+		{"id":"d0f913c180b3e8bb","fromNode":"c8d72084d31fe102","fromSide":"left","toNode":"114e33f795fc31e3","toSide":"right"},
+		{"id":"a4be3e8d13c05d40","fromNode":"0d981fb6e485df7d","fromSide":"right","toNode":"02fb7430ab4a1dc5","toSide":"left"},
+		{"id":"7d3b4bdba03a3389","fromNode":"02fb7430ab4a1dc5","fromSide":"right","toNode":"eff614ba85df3338","toSide":"left"}
 	]
 }
